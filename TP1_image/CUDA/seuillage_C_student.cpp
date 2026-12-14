@@ -20,7 +20,24 @@
 ////////////////////////////////////////////////////////////////////////////////
 void seuillage_C(float image_out[][SIZE_J][SIZE_I], float image_in[][SIZE_J][SIZE_I]) 
 {
-
+    float thresh = 0.7;
+    for (int j=0;j<SIZE_J;j++) {
+	    for (int i=0;i<SIZE_I;i++) {
+            float norme = sqrt( image_in[0][j][i] * image_in[0][j][i] +
+                              image_in[1][j][i] * image_in[1][j][i] + 
+                              image_in[2][j][i] * image_in[2][j][i]);
+            
+            if (image_out[0][i][j] / norme > thresh) {
+                image_out[0][i][j] = image_in[0][i][j];
+                image_out[1][i][j] = image_in[0][i][j];
+                image_out[2][i][j] = image_out[2][i][j];
+            } else {
+                image_out[0][i][j] = image_out[0][i][j];
+                image_out[1][i][j] = image_out[1][i][j];
+                image_out[2][i][j] = image_out[2][i][j];
+            }
+		}
+	}
 
 }
 
